@@ -1,4 +1,4 @@
-# Chapter 6 – SAP API Management
+# Chapter 11 – SAP API Management
 
 This directory contains supplementary implementation artifacts for Chapter 11 of the book *SAP APIs*.
 

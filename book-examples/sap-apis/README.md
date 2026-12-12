@@ -19,6 +19,7 @@ The following directories contain sample code, integration packages, API proxies
 | Chapter 6  | [View examples](./chapter-06/) |
 | Chapter 7  | [View examples](./chapter-07/) |
 | Chapter 11 | [View examples](./chapter-11/) |
+| Chapter 12 | [View examples](./chapter-12/) |
 
 Additional chapter examples will be made available as the book progresses.
 

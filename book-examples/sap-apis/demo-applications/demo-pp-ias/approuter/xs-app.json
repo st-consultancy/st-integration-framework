@@ -1,0 +1,28 @@
+{
+    "welcomeFile": "/index.html",
+    "authenticationMethod": "route",
+    "routes": [
+        {
+            "source": "^/api/user/(.*)$",
+            "target": "/$1",
+            "destination": "APIM_DemoIAS_UserPP",
+            "authenticationType": "ias",
+            "destinationAuth": "ias",
+            "httpMethods": ["GET"]
+        },
+        {
+            "source": "^/api/technical/(.*)$",
+            "target": "/$1",
+            "destination": "APIM_DemoIAS_TechPP",
+            "authenticationType": "ias",
+            "destinationAuth": "ias",
+            "httpMethods": ["GET"]
+        },
+        {
+            "source": "^/(.*)$",
+            "target": "$1",
+            "localDir": "webapp",
+            "authenticationType": "ias"
+        }
+    ]
+}

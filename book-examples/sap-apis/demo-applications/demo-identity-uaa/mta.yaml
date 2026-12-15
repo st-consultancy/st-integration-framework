@@ -16,9 +16,11 @@ modules:
     path: gen/srv
     parameters:
       instances: 1
+      memory: 256M
+      disk-quota: 512M
       buildpack: nodejs_buildpack
       routes:
-        - route: ${space}-demo-identity-uaa.${default-domain}
+        - route: ${space}-demo-identity-uaa.${default-domain} 
     build-parameters:
       builder: npm-ci
     provides:

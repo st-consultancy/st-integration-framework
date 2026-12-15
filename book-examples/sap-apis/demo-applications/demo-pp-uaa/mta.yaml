@@ -1,0 +1,106 @@
+_schema-version: "3.2"
+ID: demo-pp-uaa
+version: 1.0.0
+modules:
+- name: demo-pp-uaa-destination-content
+  type: com.sap.application.content
+  requires:
+  - name: demo-pp-uaa-destination-service
+    parameters:
+      content-target: true
+  - name: demo-pp-uaa_html_repo_host
+    parameters:
+      service-key:
+        name: demo-pp-uaa_html_repo_host-key
+  - name: demo-pp-uaa-auth
+    parameters:
+      service-key:
+        name: demo-pp-uaa-auth-key
+  parameters:
+    content:
+      instance:
+        destinations:
+        - Name: demo_pp_uaa_demo_pp_uaa_html_repo_host
+          ServiceInstanceName: demo-pp-uaa-html5-app-host-service
+          ServiceKeyName: demo-pp-uaa_html_repo_host-key
+          sap.cloud.service: demo-pp-uaa
+        - Authentication: OAuth2UserTokenExchange
+          Name: demo_pp_uaa_uaa_demo_pp_uaa
+          ServiceInstanceName: demo-pp-uaa-auth
+          ServiceKeyName: demo-pp-uaa-auth-key
+          sap.cloud.service: demo-pp-uaa
+        existing_destinations_policy: ignore
+  build-parameters:
+    no-source: true
+- name: demo-pp-uaa-app-content
+  type: com.sap.application.content
+  path: .
+  requires:
+  - name: demo-pp-uaa_html_repo_host
+    parameters:
+      content-target: true
+  build-parameters:
+    build-result: resources
+    requires:
+    - artifacts:
+      - techpp.zip
+      name: techpp
+      target-path: resources/
+    - artifacts:
+      - userpp.zip
+      name: userpp
+      target-path: resources/
+- name: techpp
+  type: html5
+  path: tech-pp
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+    - npm install
+    - npm run build:cf
+    supported-platforms: []
+- name: userpp
+  type: html5
+  path: user-pp
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+    - npm install
+    - npm run build:cf
+    supported-platforms: []
+resources:
+- name: demo-pp-uaa-destination-service
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      HTML5Runtime_enabled: true
+      init_data:
+        instance:
+          destinations:
+          - Authentication: NoAuthentication
+            Name: ui5
+            ProxyType: Internet
+            Type: HTTP
+            URL: https://ui5.sap.com
+          existing_destinations_policy: update
+      version: 1.0.0
+    service: destination
+    service-name: demo-pp-uaa-destination-service
+    service-plan: lite
+- name: demo-pp-uaa_html_repo_host
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-name: demo-pp-uaa-html5-app-host-service
+    service-plan: app-host
+- name: demo-pp-uaa-auth
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: xsuaa
+    service-plan: application
+    path: ./xs-security.json
+parameters:
+  deploy_mode: html5-repo
+  enable-parallel-deployments: true

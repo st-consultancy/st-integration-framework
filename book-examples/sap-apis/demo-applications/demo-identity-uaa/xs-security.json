@@ -1,0 +1,23 @@
+{
+  "xsappname": "demo-identity-uaa",
+  "tenant-mode": "dedicated",
+  "description": "Security profile for the UAA Identity API",
+  "scopes": [{
+      "name": "$XSAPPNAME.API",
+      "description": "Invoke UAA Identity API"
+    }
+  ],
+  "authorities": ["$XSAPPNAME.API"],
+  "role-templates": [{
+      "name": "API.invoke",
+      "description": "Invoke UAA Identity API",
+      "scope-references": ["$XSAPPNAME.API"]
+    }
+  ],
+  "role-collections": [{
+      "name": "APIM-DemoIdentityUAA.API",
+      "description": "Invoke UAA Identity API",
+      "role-template-references": ["$XSAPPNAME.API.invoke"]
+    }
+  ]
+}

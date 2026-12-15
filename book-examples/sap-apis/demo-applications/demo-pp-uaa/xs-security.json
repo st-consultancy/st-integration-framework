@@ -1,0 +1,16 @@
+{
+    "xsappname": "demo-pp-uaa",
+    "tenant-mode": "dedicated",
+    "description": "Security profile of demo-pp-uaa",
+    "foreign-scope-references": [
+        "$ACCEPT_GRANTED_SCOPES"
+    ],
+    "authorities": [
+        "$ACCEPT_GRANTED_AUTHORITIES"
+    ],
+    "oauth2-configuration": {
+        "redirect-uris": [
+            "https://*.hana.ondemand.com/**"
+        ]
+    }
+}

@@ -1,0 +1,26 @@
+{
+    "welcomeFile": "/index.html",
+    "authenticationMethod": "route",
+    "routes": [
+        {
+            "source": "^/api/user/(.*)$",
+            "target": "/$1",
+            "destination": "APIM_DemoUAA_UserPP",
+            "authenticationType": "xsuaa",
+            "httpMethods": ["GET"]
+        },
+        {
+            "source": "^/api/technical/(.*)$",
+            "target": "/$1",
+            "destination": "APIM_DemoUAA_TechPP",
+            "authenticationType": "xsuaa",
+            "httpMethods": ["GET"]
+        },
+        {
+            "source": "^/(.*)$",
+            "target": "$1",
+            "localDir": "webapp",
+            "authenticationType": "xsuaa"
+        }
+    ]
+}

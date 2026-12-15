@@ -1,0 +1,32 @@
+_schema-version: "3.2"
+ID: demo-pp-uaa
+version: 1.0.0
+modules:
+  - name: demo-pp-uaa-approuter
+    type: approuter.nodejs
+    path: approuter
+    parameters:
+      memory: 256M
+      disk-quota: 256M
+      instances: 1
+      routes:
+        - route: ${space}-demo-pp-uaa.${default-domain}
+    requires:
+      - name: demo-pp-uaa-auth
+      - name: demo-pp-uaa-destination-service
+
+resources:
+  - name: demo-pp-uaa-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+  - name: demo-pp-uaa-destination-service
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+
+parameters:
+  enable-parallel-deployments: true

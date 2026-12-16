@@ -11,23 +11,21 @@ sap.ui.define([
     "sap/ui/layout/Grid"
 ], function (App, Page, Panel, Button, VBox, Label, Input, TextArea, ObjectStatus, Grid) {
     "use strict";
-    function createTestPanel(id, title, route) {
+
+    function createTestPanel(id, title, route, defaultPath) {
         const pathInput = new Input(id + "-path", {
-            value: "CurrentPrincipal",
+            value: defaultPath,
             width: "100%"
         });
-
         const status = new ObjectStatus(id + "-status", {
             text: "Not tested",
             state: "None"
         });
-
         const responseArea = new TextArea(id + "-response", {
             width: "100%",
             rows: 15,
             editable: false
         });
-
         const testButton = new Button(id + "-test", {
             text: "Execute API Call",
             type: "Emphasized",
@@ -41,21 +39,23 @@ sap.ui.define([
                 try {
                     const path = pathInput.getValue().replace(/^\/+/, "");
                     const response = await fetch(route + path, {
-                            method: "GET",
-                            cache: "no-store",
-                            headers: {"Accept": "application/json"}
-                        }
-                    );
+                        method: "GET",
+                        cache: "no-store",
+                        headers: {"Accept": "application/json"}
+                    });
 
                     const body = await response.text();
                     status.setText("HTTP " + response.status);
                     status.setState(response.ok ? "Success" : "Error");
 
                     try {
-                        responseArea.setValue(JSON.stringify(JSON.parse(body), null, 4));
+                        responseArea.setValue(
+                            JSON.stringify(JSON.parse(body), null, 4)
+                        );
                     } catch {
                         responseArea.setValue(body);
                     }
+
                 } catch (error) {
                     status.setText("Request failed");
                     status.setState("Error");
@@ -98,12 +98,14 @@ sap.ui.define([
                     createTestPanel(
                         "user",
                         "User Principal Propagation",
-                        "/api/user/"
+                        "/api/user/",
+                        "UserPrincipal"
                     ),
                     createTestPanel(
-                        "technical",
+                        "tech",
                         "Technical Principal Propagation",
-                        "/api/technical/"
+                        "/api/tech/",
+                        "TechPrincipal"
                     )
                 ]
             })

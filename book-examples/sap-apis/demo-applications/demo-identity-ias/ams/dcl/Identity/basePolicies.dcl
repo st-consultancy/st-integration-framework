@@ -1,8 +1,13 @@
 // ---------------------------------HEADER_START-----------------------------------------------
 // Generated from a CAP model by the SAP AMS Plugin (@sap/ams) 3.10.0
-// hash of generated content: c66f724fcf0ca73ff28a0ad55ac3b6c023ba3bd3fc32fa69a46c9139f48154ad
+// hash of generated content: 0e45476e4dbc955db913fbadb78733867655dd1148c80dce202c8fb0c32ab0e9
 // ----------------------------------HEADER_END------------------------------------------------
 
-POLICY "API" {
-	ASSIGN ROLE "API";
+// Remove to avoid generating the AMS role
+// POLICY "API.tech" {
+// 	ASSIGN ROLE "API.tech";
+// }
+
+POLICY "API.user" {
+	ASSIGN ROLE "API.user";
 }

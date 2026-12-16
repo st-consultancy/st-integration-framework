@@ -1,7 +1,7 @@
 _schema-version: 3.3.0
 ID: demo-identity-uaa
 version: 1.0.0
-description: "Demo API Provider - UAA Identity"
+description: "XSUAA demo provider application for the book SAP APIs"
 parameters:
   enable-parallel-deployments: true
 build-parameters:

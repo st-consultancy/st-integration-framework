@@ -18,10 +18,13 @@
   "private": true,
   "cds": {
     "requires": {
-      "[production]": {
-        "auth": "ias"
+      "auth": {
+        "kind": "ias",
+        "ams": {
+          "generateDcl": false          
+        }
       }
-    }, 
+    },
     "server": {
       "index": true
     }

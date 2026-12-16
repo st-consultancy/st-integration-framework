@@ -1,7 +1,7 @@
 _schema-version: 3.3.0
 ID: demo-identity-ias
 version: 1.0.0
-description: "A simple CAP project."
+description: "IAS demo provider application for the book SAP APIs"
 parameters:
   enable-parallel-deployments: true
 build-parameters:
@@ -43,13 +43,15 @@ modules:
     type: javascript.nodejs
     path: gen/policies
     parameters:
+      memory: 256M
+      disk-quota: 512M
       buildpack: nodejs_buildpack
       no-route: true
       no-start: true
       tasks:
         - name: deploy-dcl
           command: npm start
-          memory: 512M
+          memory: 256M
     requires:
       - name: demo-identity-ias-auth
         parameters:

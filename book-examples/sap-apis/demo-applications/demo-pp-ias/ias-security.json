@@ -1,5 +1,5 @@
 {
-    "display-name": "demo-pp-ias",
+    "display-name": "APIM Demo Consumer IAS",
     "multi-tenant": false,
     "xsuaa-cross-consumption": false,
     "consumed-services": [{
@@ -8,7 +8,8 @@
     ],
     "oauth2-configuration": {
         "redirect-uris": [
-            "https://*.cfapps.eu20-001.hana.ondemand.com/**"
+            "https://*.cfapps.eu20-001.hana.ondemand.com/**",
+            "https://st-consultancy.com"
         ],
         "token-policy": {
             "access-token-format": "jwt"

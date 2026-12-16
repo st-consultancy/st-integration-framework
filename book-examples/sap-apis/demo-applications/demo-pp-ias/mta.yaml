@@ -16,7 +16,6 @@ modules:
           config:
             token-type:
               - ias
-
       - name: demo-pp-ias-auth
         parameters:
           config:

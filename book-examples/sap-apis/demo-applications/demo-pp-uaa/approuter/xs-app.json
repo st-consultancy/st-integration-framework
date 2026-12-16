@@ -10,7 +10,7 @@
             "httpMethods": ["GET"]
         },
         {
-            "source": "^/api/technical/(.*)$",
+            "source": "^/api/tech/(.*)$",
             "target": "/$1",
             "destination": "APIM_DemoUAA_TechPP",
             "authenticationType": "xsuaa",

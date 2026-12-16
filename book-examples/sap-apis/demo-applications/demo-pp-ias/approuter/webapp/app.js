@@ -99,13 +99,13 @@ sap.ui.define([
                         "user",
                         "User Principal Propagation",
                         "/api/user/",
-                        "UserPrincipal"
+                        "CurrentPrincipal"
                     ),
                     createTestPanel(
                         "tech",
                         "Technical Principal Propagation",
                         "/api/tech/",
-                        "TechPrincipal"
+                        "CurrentPrincipal"
                     )
                 ]
             })

@@ -1,11 +1,8 @@
 {
     "display-name": "APIM Demo Identity IAS",
     "provided-apis": [{
-            "name": "API.tech",
-            "description": "Identity API - Tech PP"
-        }, {
-            "name": "API.user",
-            "description": "Identity API - User PP"
+            "name": "API_IDENTITY",
+            "description": "Access to Demo Identity IAS API"
         }
     ],
     "oauth2-configuration": {

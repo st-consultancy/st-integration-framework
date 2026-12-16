@@ -3,26 +3,22 @@
   "tenant-mode": "dedicated",
   "description": "Security profile for the UAA Identity API",
   "scopes": [{
-      "name": "$XSAPPNAME.API.user",
-      "description": "Access for business users",
-      "granted-apps": ["$XSAPPNAME(application,demo-pp-uaa)"]
-    },
-    {
-      "name": "$XSAPPNAME.API.tech",
-      "description": "Access for technical clients",
+      "name": "$XSAPPNAME.API_IDENTITY",
+      "description": "Access to Identity API",
+      "granted-apps": ["$XSAPPNAME(application,demo-pp-uaa)"],
       "grant-as-authority-to-apps": ["$XSAPPNAME(application,demo-pp-uaa)"]
     }
   ],
   "role-templates": [{
-      "name": "API.user",
-      "description": "Business user API access",
-      "scope-references": ["$XSAPPNAME.API.user"]
+      "name": "API_IDENTITY",
+      "description": "Access to Identity API",
+      "scope-references": ["$XSAPPNAME.API_IDENTITY"]
     }
   ],
   "role-collections": [{
-      "name": "APIM-DemoIdentityUAA.API.user",
-      "description": "Invoke UAA Identity API as a business user",
-      "role-template-references": ["$XSAPPNAME.API.user"]
+      "name": "APIM-DemoIdentityUAA",
+      "description": "Invoke UAA Identity API",
+      "role-template-references": ["$XSAPPNAME.API_IDENTITY"]
     }
   ]
 }

@@ -3,11 +3,6 @@
 // hash of generated content: 0e45476e4dbc955db913fbadb78733867655dd1148c80dce202c8fb0c32ab0e9
 // ----------------------------------HEADER_END------------------------------------------------
 
-// Remove to avoid generating the AMS role
-// POLICY "API.tech" {
-// 	ASSIGN ROLE "API.tech";
-// }
-
-POLICY "API.user" {
-	ASSIGN ROLE "API.user";
+POLICY "API_IDENTITY" {
+	ASSIGN ROLE "API_IDENTITY";
 }

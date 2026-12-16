@@ -90,7 +90,7 @@ sap.ui.define([
     }
 
     const page = new Page("demo-page", {
-        title: "Principal Propagation Demo - IAS",
+        title: "Principal Propagation Demo - XSUAA",
         content: [
             new Grid("demo-grid", {
                 defaultSpan: "XL6 L6 M6 S12",
@@ -99,13 +99,13 @@ sap.ui.define([
                         "user",
                         "User Principal Propagation",
                         "/api/user/",
-                        "UserPrincipal"
+                        "CurrentPrincipal"
                     ),
                     createTestPanel(
                         "tech",
                         "Technical Principal Propagation",
                         "/api/tech/",
-                        "TechPrincipal"
+                        "CurrentPrincipal"
                     )
                 ]
             })

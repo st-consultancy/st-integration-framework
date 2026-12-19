@@ -8,81 +8,105 @@ sap.ui.define([
     "sap/m/Input",
     "sap/m/TextArea",
     "sap/m/ObjectStatus",
-    "sap/ui/layout/Grid"
-], function (App, Page, Panel, Button, VBox, Label, Input, TextArea, ObjectStatus, Grid) {
+    "sap/ui/layout/Grid",
+    "sap/m/HBox",
+    "sap/m/FlexItemData"
+], function (App, Page, Panel, Button, VBox, Label, Input, TextArea, ObjectStatus, Grid, HBox, FlexItemData) {
     "use strict";
 
     function createTestPanel(id, title, route, defaultPath) {
         const pathInput = new Input(id + "-path", {
-            value: defaultPath,
-            width: "100%"
+            value: defaultPath || "CurrentPrincipal",
+            width: "100%",
+            layoutData: new FlexItemData(id + "-path-layout", {
+                growFactor: 1,
+                baseSize: "0%"
+            })
         });
+
         const status = new ObjectStatus(id + "-status", {
-            text: "Not tested",
+            text: "",
             state: "None"
         });
-        const responseArea = new TextArea(id + "-response", {
+
+        const response = new TextArea(id + "-response", {
             width: "100%",
-            rows: 15,
+            rows: 8,
+            growing: true,
+            growingMaxLines: 20,
             editable: false
         });
-        const testButton = new Button(id + "-test", {
+
+        const executeButton = new Button(id + "-execute", {
             text: "Execute API Call",
             type: "Emphasized",
 
             press: async function () {
-                testButton.setEnabled(false);
-                status.setText("Processing...");
+                status.setText("Loading...");
                 status.setState("None");
-                responseArea.setValue("");
+                response.setValue("");
 
                 try {
-                    const path = pathInput.getValue().replace(/^\/+/, "");
-                    const response = await fetch(route + path, {
+                    const result = await fetch(route + pathInput.getValue(), {
                         method: "GET",
                         cache: "no-store",
                         headers: {"Accept": "application/json"}
                     });
 
-                    const body = await response.text();
-                    status.setText("HTTP " + response.status);
-                    status.setState(response.ok ? "Success" : "Error");
+                    status.setText("HTTP " + result.status);
+                    status.setState(result.ok ? "Success" : "Error");
+                    const body = await result.text();
 
                     try {
-                        responseArea.setValue(
-                            JSON.stringify(JSON.parse(body), null, 4)
-                        );
+                        const json = JSON.parse(body);
+                        response.setValue(JSON.stringify(json.value ?? json, null, 2));
                     } catch {
-                        responseArea.setValue(body);
+                        response.setValue(body);
                     }
-
                 } catch (error) {
                     status.setText("Request failed");
                     status.setState("Error");
-                    responseArea.setValue(error.message);
-                } finally {
-                    testButton.setEnabled(true);
+                    response.setValue(error.message);
                 }
             }
-        });
+        }).addStyleClass("sapUiTinyMarginBegin");
 
         return new Panel(id + "-panel", {
             headerText: title,
+            width: "100%",
+
             content: [
-                new VBox(id + "-container", {
+                new VBox(id + "-content", {
+                    width: "100%",
+
                     items: [
                         new Label(id + "-path-label", {
                             text: "API Resource Path",
-                            labelFor: pathInput
+                            labelFor: pathInput.getId()
                         }),
-                        pathInput,
-                        testButton,
-                        status,
-                        new Label(id + "-response-label", {
-                            text: "API Response",
-                            labelFor: responseArea
+
+                        new HBox(id + "-request-row", {
+                            width: "100%",
+                            alignItems: "Center",
+                            items: [
+                                pathInput,
+                                executeButton
+                            ]
                         }),
-                        responseArea
+
+                        new HBox(id + "-response-row", {
+                            alignItems: "Center",
+                            items: [
+                                new Label(id + "-response-label", {
+                                    text: "API Response"
+                                }),
+                                status.addStyleClass(
+                                    "sapUiTinyMarginBegin"
+                                )
+                            ]
+                        }).addStyleClass("sapUiTinyMarginTop"),
+
+                        response
                     ]
                 })
             ]
@@ -94,6 +118,8 @@ sap.ui.define([
         content: [
             new Grid("demo-grid", {
                 defaultSpan: "XL6 L6 M6 S12",
+                hSpacing: 0.5,
+                vSpacing: 0.5,
                 content: [
                     createTestPanel(
                         "user",

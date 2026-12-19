@@ -1,4 +1,4 @@
-@path: '/identity'
+@path: '/Identity'
 @requires: ['API_IDENTITY']
 service IdentityService {
     @readonly

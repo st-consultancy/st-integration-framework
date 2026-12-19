@@ -1,17 +1,12 @@
 {
     "display-name": "APIM Demo Identity IAS",
     "provided-apis": [{
-            "name": "API_IDENTITY",
-            "description": "Access to Demo Identity IAS API"
-        }
-    ],
+        "name": "API_IDENTITY",
+        "description": "Access to Demo Identity IAS API"
+    }],
     "oauth2-configuration": {
-        "token-policy": {
-            "access-token-format": "jwt"
-        }
+        "token-policy": {"access-token-format": "jwt"}
     },
-    "authorization": {
-        "enabled": true
-    },
+    "authorization": {"enabled": true},
     "xsuaa-cross-consumption": true
 }

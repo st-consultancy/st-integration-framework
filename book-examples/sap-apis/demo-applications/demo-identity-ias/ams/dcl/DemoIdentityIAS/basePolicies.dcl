@@ -3,6 +3,6 @@
 // hash of generated content: 0e45476e4dbc955db913fbadb78733867655dd1148c80dce202c8fb0c32ab0e9
 // ----------------------------------HEADER_END------------------------------------------------
 
-POLICY "API_IDENTITY" {
+POLICY "Identity.CurrentPrincipal" {
 	ASSIGN ROLE "API_IDENTITY";
 }

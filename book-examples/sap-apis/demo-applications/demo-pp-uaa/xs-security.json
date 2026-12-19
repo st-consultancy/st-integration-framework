@@ -3,10 +3,10 @@
     "tenant-mode": "dedicated",
     "description": "Security profile of demo-pp-uaa",
     "foreign-scope-references": [
-        "$ACCEPT_GRANTED_SCOPES"
+        "$XSAPPNAME(application,demo-identity-uaa).API_IDENTITY"
     ],
     "authorities": [
-        "$ACCEPT_GRANTED_AUTHORITIES"
+        "$XSAPPNAME(application,demo-identity-uaa).API_IDENTITY"
     ],
     "oauth2-configuration": {
         "redirect-uris": [

@@ -1,0 +1,58 @@
+{
+  "xsappname": "supermarket-uaa",
+  "tenant-mode": "dedicated",
+  "description": "Security profile of the supermarket application",
+  "oauth2-configuration": {
+    "redirect-uris": [
+      "https://*.hana.ondemand.com/**"
+    ]
+  },
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.banana",
+      "description": "Access to bananas"
+    },
+    {
+      "name": "$XSAPPNAME.bread",
+      "description": "Access to breads"
+    },
+    {
+      "name": "$XSAPPNAME.beer",
+      "description": "Access to beers"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "Food",
+      "description": "Access to food products",
+      "scope-references": [
+        "$XSAPPNAME.banana",
+        "$XSAPPNAME.bread"
+      ]
+    },
+    {
+      "name": "Beverage",
+      "description": "Access to beverages",
+      "scope-references": [
+        "$XSAPPNAME.beer"
+      ]
+    }
+  ],
+  "role-collections": [
+    {
+      "name": "Supermarket-Child",
+      "description": "Supermarket access for children",
+      "role-template-references": [
+        "$XSAPPNAME.Food"
+      ]
+    },
+    {
+      "name": "Supermarket-Adult",
+      "description": "Supermarket access for adults",
+      "role-template-references": [
+        "$XSAPPNAME.Food",
+        "$XSAPPNAME.Beverage"
+      ]
+    }
+  ]
+}

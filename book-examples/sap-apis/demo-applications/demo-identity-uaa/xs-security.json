@@ -8,11 +8,13 @@
       "description": "Access to Identity API",
       "granted-apps": [
         "$XSAPPNAME(application,demo-pp-uaa)",
-        "$XSAPPNAME(application,consumer_demo-pp-uaa)"
+        "$XSAPPNAME(application,consumer_demo-pp-uaa)",
+        "$XSAPPNAME(application,demo-pp-entraid)"
       ],
       "grant-as-authority-to-apps": [
         "$XSAPPNAME(application,demo-pp-uaa)",
-        "$XSAPPNAME(application,consumer_demo-pp-uaa)"
+        "$XSAPPNAME(application,consumer_demo-pp-uaa)",
+        "$XSAPPNAME(application,demo-pp-entraid)"
       ]
     }
   ],

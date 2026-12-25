@@ -7,6 +7,5 @@
     "oauth2-configuration": {
         "token-policy": {"access-token-format": "jwt"}
     },
-    "authorization": {"enabled": true},
-    "xsuaa-cross-consumption": true
+    "authorization": {"enabled": true}
 }

@@ -1,7 +1,7 @@
 _schema-version: 3.3.0
 ID: supermarket-uaa
 version: 1.0.0
-description: "A simple CAP project."
+description: "Supermarket - XSUAA"
 parameters:
   enable-parallel-deployments: true
 build-parameters:
@@ -27,7 +27,7 @@ modules:
           srv-url: ${default-url}
     requires:
       - name: supermarket-uaa-auth
-  - name: supermarket-approuter
+  - name: supermarket-uaa-approuter
     type: approuter.nodejs
     path: approuter
     parameters:

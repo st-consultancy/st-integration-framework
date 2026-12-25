@@ -1,0 +1,18 @@
+{
+    "welcomeFile": "/index.html",
+    "authenticationMethod": "route",
+    "routes": [
+        {
+            "source": "^/supermarket/(.*)$",
+            "target": "/supermarket/$1",
+            "destination": "supermarket-srv",
+            "authenticationType": "ias"
+        },
+        {
+            "source": "^(.*)$",
+            "target": "$1",
+            "localDir": "webapp",
+            "authenticationType": "ias"
+        }
+    ]
+}

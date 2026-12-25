@@ -133,7 +133,7 @@ sap.ui.define([
 
     // Create the main page
     const oPage = new Page("supermarketPage", {
-        title: "Supermarket",
+        title: "Supermarket - XSUAA",
         headerContent: [
             new ObjectStatus("currentUser", {
                 icon: "sap-icon://person-placeholder",
